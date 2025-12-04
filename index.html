@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labyrinthe du Tank</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- En-tête avec titre et informations -->
+        <header class="game-header">
+            <h1>🎮 Labyrinthe du Tank</h1>
+            <div class="fuel-indicator">
+                <span class="fuel-label">⛽ Essence</span>
+                <div class="fuel-bar-container">
+                    <div id="fuel-bar" class="fuel-bar" style="width: 100%;"></div>
+                </div>
+            </div>
+            <div class="level-timer">
+                <span class="timer-label">⏳ Temps restant :</span>
+                <span id="level-timer-value" class="timer-value">60s</span>
+            </div>
+            <div class="stone-counter">
+                <span class="stone-label">💎 Pierres restantes :</span>
+                <span id="stone-count-value" class="stone-value">0</span>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Score</span>
+                    <span id="score-value" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Essence</span>
+                    <span id="fuel-value" class="stat-value fuel-normal">50/50</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Niveau</span>
+                    <span id="level-value" class="stat-value level-1">1</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Zone de jeu principale -->
+        <main class="game-area">
+            <!-- Grille du labyrinthe -->
+            <div id="maze-grid" class="maze-grid"></div>
+
+            <!-- Message de fin de jeu -->
+            <div id="game-over" class="game-over-overlay hidden">
+                <div class="game-over-content">
+                    <h2 id="game-over-title">💀 GAME OVER 💀</h2>
+                    <p id="game-over-subtitle">Plus d'essence...</p>
+                    <p class="final-score">Score final : <span id="final-score">0</span></p>
+                    <button id="btn-new-game" class="btn btn-restart">🔄 Nouvelle partie</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Panneau de contrôle -->
+        <aside class="control-panel">
+            <h2>Contrôles</h2>
+            
+            <div class="controls-grid">
+                <!-- Ligne du haut : Avancer -->
+                <div class="control-row">
+                    <button id="btn-forward" class="btn btn-control" title="Avancer (↑ ou W)">
+                        ⬆️ Avancer
+                    </button>
+                </div>
+                
+                <!-- Ligne du milieu : Gauche, Tirer, Droite -->
+                <div class="control-row">
+                    <button id="btn-left" class="btn btn-control" title="Tourner à gauche (← ou A)">
+                        ⬅️ Gauche
+                    </button>
+                    <button id="btn-shoot" class="btn btn-shoot" title="Tirer (Espace ou ↓)">
+                        💥 Tirer
+                    </button>
+                    <button id="btn-right" class="btn btn-control" title="Tourner à droite (→ ou D)">
+                        ➡️ Droite
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bouton redémarrer -->
+            <button id="btn-restart" class="btn btn-restart" title="Redémarrer (R)">
+                🔄 Redémarrer
+            </button>
+
+            <!-- Légende -->
+            <div class="legend">
+                <h3>Légende</h3>
+                <div class="legend-item">
+                    <span class="legend-color tile-empty"></span>
+                    <span>Vide</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color tile-fragile"></span>
+                    <span>Bloc fragile (1 tir)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color tile-medium"></span>
+                    <span>Bloc moyen (2 tirs)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color tile-solid"></span>
+                    <span>Bloc solide (3 tirs)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">💎</span>
+                    <span>Trésor (+1000 pts)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">🎯</span>
+                    <span>Combo Distance (tir en ligne)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">💣</span>
+                    <span>Combo Explosion (dégâts autour)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">⛽</span>
+                    <span>Bidon d'essence (50/50)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">🌀</span>
+                    <span>Portail (téléportation)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">⬆️</span>
+                    <span>Upgrade (niveau +1, 60s)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">🚀</span>
+                    <span>Missile (cible les trésors cachés)</span>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>Raccourcis clavier</h3>
+                <ul>
+                    <li><kbd>↑</kbd> / <kbd>W</kbd> : Avancer</li>
+                    <li><kbd>←</kbd> / <kbd>A</kbd> : Tourner gauche</li>
+                    <li><kbd>→</kbd> / <kbd>D</kbd> : Tourner droite</li>
+                    <li><kbd>Espace</kbd> / <kbd>↓</kbd> : Tirer</li>
+                    <li><kbd>R</kbd> : Redémarrer</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Pied de page -->
+        <footer class="game-footer">
+            <p>IFM25909 - Introduction à la programmation Web client - A2025</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
